@@ -38,7 +38,7 @@ const switcher = (current, t) => `<nav class="langs" aria-label="${t.langLabel}"
     : `<a href="/${c}/" hreflang="${langs[c].locale}" lang="${langs[c].locale}">${langs[c].name}</a>`)
   .join("")}</nav>`;
 
-const logo = `<a class="logo" href="/" aria-label="Lingomot"><span class="tile" aria-hidden="true">B</span>Lingomot<span class="logo-period">.</span></a>`;
+const logo = `<a class="logo" href="/" aria-label="Lingomot"><span class="tile" aria-hidden="true">L</span>Lingomot<span class="logo-period">.</span></a>`;
 const languageMemory = `<script>
   document.querySelectorAll('.langs a[hreflang]').forEach((link) => {
     link.addEventListener('click', () => {
@@ -114,7 +114,7 @@ ${codes.map((c) => `<url><loc>${site}/${c}/</loc>${codes.map((o) => `<xhtml:link
 </urlset>
 `;
 
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#08783a"/><text x="16" y="23" font-family="system-ui,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">B</text></svg>
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#08783a"/><text x="16" y="23" font-family="system-ui,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">L</text></svg>
 `;
 
 await rm("dist", { recursive: true, force: true });
