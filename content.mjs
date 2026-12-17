@@ -3,7 +3,7 @@ export const config = {
   appUrl: "https://lingomot.vercel.app",
   koFiUrl: "https://ko-fi.com/antek64195",
   monobankUrl: "https://send.monobank.ua/jar/63pcbKoYv8",
-  umami: { script: "https://cloud.umami.is/script.js", websiteId: "" },
+  umami: { script: "https://cloud.umami.is/script.js", websiteId: "84f638c6-0b78-41d2-83a5-f34c2c183e1e" },
   templates: { uk: "1yrv9H-4dES54QKmG53pp59fYAZjxY_v7ByTGO4fI5CY", en: "", pl: "1eU_bu9iZMkcMu-TwJS3QkPxjvO5W658zQeOujYbAndA" },
 };
 
