@@ -1,6 +1,6 @@
 // Єдине місце з налаштуваннями й текстами лендингу.
 export const config = {
-  appUrl: "https://lingomot.vercel.app",
+  appUrl: "https://app.lingomot.com",
   koFiUrl: "https://ko-fi.com/antek64195",
   monobankUrl: "https://send.monobank.ua/jar/63pcbKoYv8",
   umami: { script: "https://cloud.umami.is/script.js", websiteId: "84f638c6-0b78-41d2-83a5-f34c2c183e1e" },
