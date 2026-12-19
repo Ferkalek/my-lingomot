@@ -1,1 +1,5 @@
-{ "buildCommand": "node build.mjs", "outputDirectory": "dist", "trailingSlash": true }
+{
+  "buildCommand": "SITE_URL=\"${SITE_URL:-https://www.lingomot.com}\" node build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true
+}
