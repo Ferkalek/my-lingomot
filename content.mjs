@@ -10,8 +10,10 @@ export const config = {
 export const langs = {
   uk: {
     name: "Українська", locale: "uk",
-    title: "Lingomot — слова, які залишаються з вами",
-    description: "Особистий тренажер іноземних слів: створюйте колоди вручну, вставляйте списки або імпортуйте Google Таблиці. Вчіться картками офлайн.",
+    title: "Lingomot — вивчайте іноземні слова з картками",
+    description: "Вивчайте іноземні слова з картками та інтервальними повтореннями. Створюйте власні колоди або імпортуйте Google Таблиці. Навчайтеся офлайн, без акаунта.",
+    keywords: ["вивчення іноземних слів", "тренажер слів", "картки для вивчення слів", "інтервальні повторення", "імпорт Google Таблиць", "навчання офлайн"],
+    ogImageAlt: "Lingomot — картки для вивчення іноземних слів",
     eyebrow: "ОСОБИСТИЙ ТРЕНАЖЕР СЛІВ",
     langLabel: "Мова", featureEyebrow: "ГНУЧКИЙ ІМПОРТ", processEyebrow: "ПРОСТО ВЛАШТОВАНО", privacyEyebrow: "ЛОКАЛЬНЕ ЗБЕРІГАННЯ", templateEyebrow: "ПОЧНІТЬ ІЗ ШАБЛОНА", ctaEyebrow: "LINGOMOT",
     h1: "Менше зубріння. Більше слів, що залишаються.",
@@ -55,8 +57,10 @@ export const langs = {
   },
   en: {
     name: "English", locale: "en",
-    title: "Lingomot — words that stay with you",
-    description: "A personal vocabulary trainer. Create decks by hand, paste a word list, or import Google Sheets. Study with flashcards, even offline.",
+    title: "Lingomot — Vocabulary Flashcards That Stick",
+    description: "Learn vocabulary with flashcards and spaced repetition. Build your own decks or import Google Sheets. Study offline, with no account required.",
+    keywords: ["vocabulary learning", "vocabulary flashcards", "spaced repetition", "personal vocabulary trainer", "Google Sheets vocabulary import", "offline language learning"],
+    ogImageAlt: "Lingomot — flashcards for learning vocabulary",
     eyebrow: "YOUR PERSONAL VOCABULARY TRAINER",
     langLabel: "Language", featureEyebrow: "FLEXIBLE IMPORT", processEyebrow: "SIMPLE BY DESIGN", privacyEyebrow: "LOCAL BY DEFAULT", templateEyebrow: "A HEAD START", ctaEyebrow: "LINGOMOT",
     h1: "Less cramming. More words that stick.",
@@ -99,8 +103,10 @@ export const langs = {
   },
   pl: {
     name: "Polski", locale: "pl",
-    title: "Lingomot — słówka, które zostają z Tobą",
-    description: "Osobisty trener słownictwa. Twórz talie ręcznie, wklej listę słówek lub zaimportuj Arkusz Google. Ucz się z fiszek także offline.",
+    title: "Lingomot — fiszki do nauki słownictwa",
+    description: "Ucz się słownictwa z fiszkami i powtórkami w odpowiednim czasie. Twórz własne talie lub importuj Arkusze Google. Ucz się offline, bez konta.",
+    keywords: ["nauka słownictwa", "fiszki językowe", "powtórki interwałowe", "trener słownictwa", "import Arkuszy Google", "nauka offline"],
+    ogImageAlt: "Lingomot — fiszki do nauki słownictwa",
     eyebrow: "OSOBISTY TRENER SŁOWNICTWA",
     langLabel: "Język", featureEyebrow: "ELASTYCZNY IMPORT", processEyebrow: "PROSTO I PRZEJRZYŚCIE", privacyEyebrow: "DANE LOKALNIE", templateEyebrow: "DOBRY POCZĄTEK", ctaEyebrow: "LINGOMOT",
     h1: "Mniej wkuwania. Więcej słówek, które zostają.",

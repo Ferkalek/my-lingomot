@@ -17,15 +17,31 @@ const analytics = config.umami.websiteId
   ? `<script defer src="${config.umami.script}" data-website-id="${config.umami.websiteId}"></script>`
   : "";
 
-const head = (title, description, canonical) => `<!doctype html>
+const head = (title, description, canonical, meta = {}) => `<!doctype html>
 <html lang="${canonical.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  ${meta.keywords?.length ? `<meta name="keywords" content="${esc(meta.keywords.join(", "))}">` : ""}
   <meta name="theme-color" content="#f6faf6">
   <link rel="canonical" href="${canonical.url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lingomot">
+  <meta property="og:locale" content="${meta.ogLocale || "en_US"}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${canonical.url}">
+  <meta property="og:image" content="${site}/${meta.ogImage || "og/lingomot-en.png"}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(meta.ogImageAlt || "Lingomot vocabulary flashcards")}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${site}/${meta.ogImage || "og/lingomot-en.png"}">
+  <meta name="twitter:image:alt" content="${esc(meta.ogImageAlt || "Lingomot vocabulary flashcards")}">
   ${alternates}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -54,7 +70,12 @@ function page(code) {
     `<a class="btn secondary" href="${config.koFiUrl}" ${ext}>${t.koFiCta}</a>`,
     t.monobankCta ? `<a class="btn secondary" href="${config.monobankUrl}" ${ext}>${t.monobankCta}</a>` : "",
   ].join("");
-  return `${head(t.title, t.description, { lang: t.locale, url: `${site}/${code}/` })}
+  return `${head(t.title, t.description, { lang: t.locale, url: `${site}/${code}/` }, {
+    keywords: t.keywords,
+    ogLocale: { uk: "uk_UA", en: "en_US", pl: "pl_PL" }[code],
+    ogImage: `og/lingomot-${code}.png`,
+    ogImageAlt: t.ogImageAlt,
+  })}
 <body>
 <header class="bar"><div class="wrap bar-in">${logo}${switcher(code, t)}</div></header>
 <main id="main">
@@ -96,7 +117,11 @@ const languageRedirect = `<script>
   })();
 </script>`;
 
-const chooser = `${head("Lingomot", langs.en.description, { lang: "en", url: `${site}/` })}
+const chooser = `${head("Lingomot", langs.en.description, { lang: "en", url: `${site}/` }, {
+  keywords: langs.en.keywords,
+  ogImage: "og/lingomot-en.png",
+  ogImageAlt: langs.en.ogImageAlt,
+})}
 <body>
 <header class="bar"><div class="wrap bar-in">${logo}</div></header>
 <main id="main" class="wrap hero">
@@ -124,4 +149,6 @@ await writeFile("dist/sitemap.xml", sitemap);
 await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 await writeFile("dist/favicon.svg", favicon);
 await copyFile("style.css", "dist/style.css");
+await mkdir("dist/og", { recursive: true });
+for (const c of codes) await copyFile(`og/lingomot-${c}.png`, `dist/og/lingomot-${c}.png`);
 console.log(`OK: ${codes.length} мови, ${site}`);
